@@ -15,7 +15,6 @@ import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.webkit.WebViewAssetLoader
 import java.io.IOException
 
 class MainActivity : AppCompatActivity() {
@@ -38,11 +37,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val assetLoader = WebViewAssetLoader.Builder()
-            .setDomain(APP_DOMAIN)
-            .addPathHandler("/", WebViewAssetLoader.AssetsPathHandler(this))
-            .build()
-
         webView = WebView(this)
         setContentView(webView)
 
@@ -53,7 +47,6 @@ class MainActivity : AppCompatActivity() {
         with(webView.settings) {
             javaScriptEnabled = true
             domStorageEnabled = true
-            databaseEnabled = true
             allowFileAccess = false
             allowContentAccess = true
             mediaPlaybackRequiresUserGesture = false
@@ -88,29 +81,41 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest
             ): WebResourceResponse? {
                 val url = request.url
-                if (url.host == APP_DOMAIN) {
-                    val rawPath = (url.path ?: "/").removePrefix("/")
-                    val assetPath = if (rawPath.isEmpty()) "www/index.html" else "www/$rawPath"
-                    val direct = assetLoader.shouldInterceptRequest(
-                        Uri.parse("https://$APP_DOMAIN/$assetPath")
-                    )
-                    if (direct != null) {
-                        return direct
-                    }
-                    // SPA route fallback (e.g. /today, /deen, /ramadan, /insights, /settings)
-                    if (!rawPath.contains(".")) {
-                        return try {
-                            WebResourceResponse(
-                                "text/html",
-                                "utf-8",
-                                assets.open("www/index.html")
-                            )
-                        } catch (_: IOException) {
-                            null
-                        }
+                if (url.host != APP_DOMAIN) return null
+
+                val rawPath = (url.path ?: "").removePrefix("/").trimEnd('/')
+                val headers = mapOf("Access-Control-Allow-Origin" to "*")
+
+                // Try serving exact bundled asset from assets/www/<path>
+                if (rawPath.isNotEmpty() && !rawPath.contains("..")) {
+                    try {
+                        val stream = assets.open("www/$rawPath")
+                        return WebResourceResponse(
+                            mimeTypeFor(rawPath),
+                            charsetFor(rawPath),
+                            200,
+                            "OK",
+                            headers,
+                            stream
+                        )
+                    } catch (_: IOException) {
+                        // Fall through to SPA index.html for client-side routes
                     }
                 }
-                return null
+
+                // SPA fallback for /, /today, /deen, /ramadan, /insights, /settings, /login
+                return try {
+                    WebResourceResponse(
+                        "text/html",
+                        "utf-8",
+                        200,
+                        "OK",
+                        headers,
+                        assets.open("www/index.html")
+                    )
+                } catch (_: IOException) {
+                    null
+                }
             }
 
             override fun shouldOverrideUrlLoading(
@@ -146,8 +151,32 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState)
         } else {
-            webView.loadUrl("https://$APP_DOMAIN/today")
+            webView.loadUrl("https://$APP_DOMAIN/")
         }
+    }
+
+    private fun mimeTypeFor(path: String): String {
+        val ext = path.substringAfterLast('.', "").lowercase()
+        return when (ext) {
+            "html", "htm" -> "text/html"
+            "js", "mjs" -> "application/javascript"
+            "css" -> "text/css"
+            "json" -> "application/json"
+            "svg" -> "image/svg+xml"
+            "png" -> "image/png"
+            "jpg", "jpeg" -> "image/jpeg"
+            "webp" -> "image/webp"
+            "ico" -> "image/x-icon"
+            "woff2" -> "font/woff2"
+            "woff" -> "font/woff"
+            "ttf" -> "font/ttf"
+            else -> "application/octet-stream"
+        }
+    }
+
+    private fun charsetFor(path: String): String? {
+        val ext = path.substringAfterLast('.', "").lowercase()
+        return if (ext in setOf("html", "htm", "js", "mjs", "css", "json", "svg")) "utf-8" else null
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
