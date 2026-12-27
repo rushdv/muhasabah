@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { X, ArrowRight, Mail, Lock, User, Eye, EyeOff, Shield } from 'lucide-react';
 import { signIn, signUp } from '../lib/authClient';
 import { useLanguage } from '../context/LanguageContext';
@@ -23,7 +22,6 @@ const GoogleIcon = () => (
  */
 const AuthModal = ({ isOpen, onClose, message }) => {
     const { t } = useLanguage();
-    const navigate = useNavigate();
     const [isSignup, setIsSignup] = useState(false);
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');

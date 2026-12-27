@@ -8,6 +8,8 @@ dist-ssr/
 # Environment variables
 .env
 .env.local
+.env.development
+.env.production
 .env.*.local
 
 # Logs
@@ -31,3 +33,14 @@ pnpm-debug.log*
 
 # Vercel
 .vercel/
+
+# Android & APK build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore/
+android/app/src/main/assets/www/
+releases/
+*.apk
+*.jks

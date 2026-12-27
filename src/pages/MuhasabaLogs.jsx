@@ -51,7 +51,7 @@ const MuhasabaLogs = () => {
             setNote('');
             setShowForm(false);
             toast.success('Log added ✓');
-        } catch (err) {
+        } catch {
             toast.error('Failed to add log.');
         } finally {
             setAdding(false);
@@ -62,7 +62,7 @@ const MuhasabaLogs = () => {
         try {
             const updated = await toggleLog(id);
             setLogs((prev) => prev.map((l) => (l.id === id ? updated : l)));
-        } catch (err) {
+        } catch {
             toast.error('Failed to update log.');
         }
     };
@@ -72,7 +72,7 @@ const MuhasabaLogs = () => {
             await deleteLog(id);
             setLogs((prev) => prev.filter((l) => l.id !== id));
             toast.success('Log deleted.');
-        } catch (err) {
+        } catch {
             toast.error('Failed to delete log.');
         }
     };

@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:apk": "node scripts/build-apk.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.11",
+    "adhan": "^4.4.6",
     "axios": "^1.7.2",
     "better-auth": "^1.6.9",
     "lucide-react": "^0.395.0",
