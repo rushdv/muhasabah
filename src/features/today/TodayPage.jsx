@@ -74,6 +74,7 @@ export default function TodayPage() {
   const [timerOpen, setTimerOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [expandHadith, setExpandHadith] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("all");
 
   // Preferences
   const { data: serverPrefs } = useQuery({
@@ -465,6 +466,27 @@ export default function TodayPage() {
       )}
 
       {/* Categorized Daily Deeds Ledger */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        {[
+          { id: "all", en: "All", bn: "সব" },
+          { id: "open", en: "Open", bn: "বাকি" },
+          { id: "done", en: "Done", bn: "সম্পন্ন" },
+          { id: "missed", en: "Missed", bn: "মিস" },
+        ].map((f) => (
+          <button
+            key={f.id}
+            onClick={() => setStatusFilter(f.id)}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium border whitespace-nowrap transition-all ${
+              statusFilter === f.id
+                ? "bg-slate-950 text-gold-soft border-gold-soft dark:bg-gold-soft dark:text-slate-950"
+                : "border-gold-soft/20 opacity-70 hover:opacity-100"
+            }`}
+          >
+            {isBn ? f.bn : f.en}
+          </button>
+        ))}
+      </div>
+
       {isLoading && session ? (
         <div className="flex justify-center py-12">
           <div className="w-10 h-10 border-4 border-gold-soft border-t-transparent rounded-full animate-spin" />
@@ -472,7 +494,11 @@ export default function TodayPage() {
       ) : (
         <div className="space-y-4">
           {CATEGORY_ORDER.map((cat) => {
-            const list = groupedDeeds[cat] || [];
+            const rawList = groupedDeeds[cat] || [];
+            const list =
+              statusFilter === "all"
+                ? rawList
+                : rawList.filter((d) => (logsByDeedId.get(d.id)?.status || "open") === statusFilter);
             if (list.length === 0) return null;
             return (
               <section key={cat} className="celestial-card rounded-[1.75rem] p-4 md:p-5 space-y-2.5">
