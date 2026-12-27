@@ -10,7 +10,7 @@ const wwwDir = path.join(androidDir, "app", "src", "main", "assets", "www");
 const keystoreDir = path.join(androidDir, "keystore");
 const keystoreFile = path.join(keystoreDir, "muhasabah-release.jks");
 const releasesDir = path.join(root, "releases");
-const outputApkName = "Muhasabah-v2.0.1.apk";
+const outputApkName = "Muhasabah-v2.1.0.apk";
 const prodApiUrl = process.env.PROD_API_URL || "https://muhasabah-node.vercel.app";
 
 function findGradle() {

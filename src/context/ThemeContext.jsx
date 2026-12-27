@@ -53,6 +53,11 @@ export const ThemeProvider = ({ children }) => {
       root.classList.remove("dark");
       root.style.colorScheme = "light";
     }
+    try {
+      window.MuhasabahAndroid?.setSystemBarTheme?.(opt.vars["--app-body-bg"], opt.isDark);
+    } catch {
+      // ignore outside Android WebView
+    }
     localStorage.setItem(STORAGE_KEYS.theme, opt.id);
   }, [theme]);
 

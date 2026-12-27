@@ -2,9 +2,12 @@ package com.muhasabah.app
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.view.ViewGroup
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -12,13 +15,19 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import java.io.IOException
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var container: FrameLayout
     private lateinit var webView: WebView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
 
@@ -33,12 +42,68 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+    inner class AndroidThemeBridge {
+        @JavascriptInterface
+        fun setSystemBarTheme(bgHex: String?, isDark: Boolean) {
+            runOnUiThread {
+                try {
+                    val color = if (!bgHex.isNullOrBlank()) Color.parseColor(bgHex) else Color.parseColor("#020617")
+                    container.setBackgroundColor(color)
+                    window.decorView.setBackgroundColor(color)
+                    @Suppress("DEPRECATION")
+                    window.statusBarColor = color
+                    @Suppress("DEPRECATION")
+                    window.navigationBarColor = color
+                    val controller = WindowInsetsControllerCompat(window, window.decorView)
+                    controller.isAppearanceLightStatusBars = !isDark
+                    controller.isAppearanceLightNavigationBars = !isDark
+                } catch (_: Exception) {
+                    // ignore invalid hex
+                }
+            }
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        webView = WebView(this)
-        setContentView(webView)
+        // Ensure proper edge-to-edge handling with explicit system bar / cutout / IME padding
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        container = FrameLayout(this).apply {
+            setBackgroundColor(Color.parseColor("#020617"))
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        webView = WebView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        container.addView(webView)
+        setContentView(container)
+
+        // Apply exact safe-area insets so header never overlaps clock/Wi-Fi/notch
+        // and bottom nav never overlaps the gesture bar or keyboard
+        ViewCompat.setOnApplyWindowInsetsListener(container) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
+            )
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.isAppearanceLightStatusBars = false
+        controller.isAppearanceLightNavigationBars = false
 
         val cookieManager = CookieManager.getInstance()
         cookieManager.setAcceptCookie(true)
@@ -56,6 +121,8 @@ class MainActivity : AppCompatActivity() {
             loadWithOverviewMode = true
             setSupportZoom(false)
         }
+
+        webView.addJavascriptInterface(AndroidThemeBridge(), "MuhasabahAndroid")
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
@@ -86,7 +153,6 @@ class MainActivity : AppCompatActivity() {
                 val rawPath = (url.path ?: "").removePrefix("/").trimEnd('/')
                 val headers = mapOf("Access-Control-Allow-Origin" to "*")
 
-                // Try serving exact bundled asset from assets/www/<path>
                 if (rawPath.isNotEmpty() && !rawPath.contains("..")) {
                     try {
                         val stream = assets.open("www/$rawPath")
@@ -103,7 +169,6 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
 
-                // SPA fallback for /, /today, /deen, /ramadan, /insights, /settings, /login
                 return try {
                     WebResourceResponse(
                         "text/html",
@@ -126,7 +191,6 @@ class MainActivity : AppCompatActivity() {
                 val host = uri.host ?: return false
                 if (host == APP_DOMAIN) return false
 
-                // Open external attribution links and OAuth/social links in device browser
                 return try {
                     startActivity(Intent(Intent.ACTION_VIEW, uri))
                     true
@@ -136,7 +200,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Back button navigates inside SPA history first
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (webView.canGoBack()) {
