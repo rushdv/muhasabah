@@ -1,11 +1,13 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { Toaster } from 'sonner';
-import Dashboard from './pages/Dashboard';
-import RamadanPlanner from './pages/RamadanPlanner';
-import RamadanWrapped from './pages/RamadanWrapped';
-import MuhasabaLogs from './pages/MuhasabaLogs';
-import Login from './pages/Login';
-import { LanguageProvider } from './context/LanguageContext';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "sonner";
+import { LanguageProvider } from "./context/LanguageContext";
+import AppShell from "./layouts/AppShell";
+import TodayPage from "./features/today/TodayPage";
+import DeenLibraryPage from "./features/deen/DeenLibraryPage";
+import RamadanHubPage from "./features/ramadan/RamadanHubPage";
+import InsightsPage from "./features/insights/InsightsPage";
+import SettingsPage from "./features/settings/SettingsPage";
+import Login from "./pages/Login";
 
 function App() {
   return (
@@ -16,28 +18,35 @@ function App() {
           position="bottom-right"
           toastOptions={{
             style: {
-              background: 'var(--color-obsidian-900, #0f1117)',
-              color: '#f8f4ec',
-              border: '1px solid rgba(212,175,55,0.2)',
-              borderRadius: '12px',
-              fontFamily: 'inherit',
-              fontSize: '13px',
-              fontWeight: '600',
+              background: "var(--app-hero-bg, #0f172a)",
+              color: "var(--app-hero-fg, #f8f4ec)",
+              border: "1px solid var(--app-card-border, rgba(148,163,184,0.25))",
+              borderRadius: "12px",
+              fontFamily: "inherit",
+              fontSize: "13px",
+              fontWeight: "600",
             },
           }}
         />
         <Routes>
-          {/* Root → Dashboard directly (no login required to explore) */}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-
-          {/* Login page — only needed when user wants to save data */}
+          {/* Standalone Auth Route */}
           <Route path="/login" element={<Login />} />
 
-          {/* All pages are publicly accessible — auth is checked inline when saving */}
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/ramadan" element={<RamadanPlanner />} />
-          <Route path="/ramadan/wrapped" element={<RamadanWrapped />} />
-          <Route path="/muhasaba" element={<MuhasabaLogs />} />
+          {/* Main 5-Tab App Shell */}
+          <Route element={<AppShell />}>
+            <Route path="/today" element={<TodayPage />} />
+            <Route path="/deen" element={<DeenLibraryPage />} />
+            <Route path="/ramadan" element={<RamadanHubPage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+          </Route>
+
+          {/* Root & Legacy Redirects */}
+          <Route path="/" element={<Navigate to="/today" replace />} />
+          <Route path="/dashboard" element={<Navigate to="/today" replace />} />
+          <Route path="/muhasaba" element={<Navigate to="/today" replace />} />
+          <Route path="/ramadan/wrapped" element={<Navigate to="/ramadan?tab=wrapped" replace />} />
+          <Route path="*" element={<Navigate to="/today" replace />} />
         </Routes>
       </Router>
     </LanguageProvider>
