@@ -69,7 +69,7 @@ const initialReport = {
   reflection_note: "",
 };
 
-const RamadanPlanner = () => {
+const RamadanPlanner = ({ embedded = false }) => {
   const navigate = useNavigate();
   const { language, toggleLanguage, t } = useLanguage();
   const { data: session } = useSession();
@@ -174,8 +174,54 @@ const RamadanPlanner = () => {
     );
 
   return (
-    <div className="min-h-screen bg-transparent font-sans pb-20 text-slate-950 dark:text-slate-50 transition-colors duration-1000">
+    <div className={embedded ? "font-sans pb-8 text-slate-950 dark:text-slate-50" : "min-h-screen bg-transparent font-sans pb-20 text-slate-950 dark:text-slate-50 transition-colors duration-1000"}>
       {/* Header / Nav */}
+      {embedded ? (
+        <div
+          className="rounded-2xl border px-3 py-2 flex justify-between items-center gap-2 mb-4 backdrop-blur-xl"
+          style={{
+            backgroundColor: "var(--app-card-bg)",
+            borderColor: "var(--app-card-border)",
+          }}
+        >
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => setDay((d) => Math.max(1, d - 1))}
+              className="w-8 h-8 rounded-xl border border-gold-soft/20 flex items-center justify-center hover:bg-gold-soft/10 transition-colors"
+              aria-label="Previous day"
+            >
+              <ChevronLeft size={16} className="text-gold-rich dark:text-gold-soft" />
+            </button>
+            <div className="px-3.5 py-1.5 rounded-xl bg-white/50 dark:bg-obsidian-950/40 border border-gold-soft/20 flex items-center gap-2 min-w-[92px] justify-center">
+              <span className="text-xs font-medium">
+                {t("ramadan.day")} {day.toString().padStart(2, "0")}
+              </span>
+              <span className="text-[10px] opacity-50">/ 30</span>
+            </div>
+            <button
+              onClick={() => setDay((d) => Math.min(30, d + 1))}
+              className="w-8 h-8 rounded-xl border border-gold-soft/20 flex items-center justify-center hover:bg-gold-soft/10 transition-colors"
+              aria-label="Next day"
+            >
+              <ChevronRight size={16} className="text-gold-rich dark:text-gold-soft" />
+            </button>
+          </div>
+          <button
+            onClick={handleSave}
+            disabled={saving}
+            className="flex items-center gap-1.5 px-4 py-2 bg-slate-950 dark:bg-gold-soft text-marfil dark:text-slate-950 rounded-xl text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
+          >
+            {saving ? (
+              <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+            ) : (
+              <>
+                <Save size={14} />
+                <span>{t("common.save")}</span>
+              </>
+            )}
+          </button>
+        </div>
+      ) : (
       <header className="sticky top-0 z-50 bg-white/20 dark:bg-obsidian-950/20 backdrop-blur-[40px] border-b border-gold-soft/10 px-3 py-2.5">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
           {/* Back */}
@@ -238,8 +284,9 @@ const RamadanPlanner = () => {
           </div>
         </div>
       </header>
+      )}
 
-      <main className="max-w-7xl mx-auto px-3 md:px-6 mt-4 md:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <main className={embedded ? "grid grid-cols-1 lg:grid-cols-12 gap-4" : "max-w-7xl mx-auto px-3 md:px-6 mt-4 md:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4"}>
         {/* LEFT COLUMN: Spiritual Content */}
         <aside className="lg:col-span-4 space-y-4">
           {/* Daily Ayat */}
@@ -273,7 +320,7 @@ const RamadanPlanner = () => {
               </button>
             </header>
             <div className={`space-y-4 relative z-10 transition-opacity duration-300 ${loadingAyat ? "opacity-50" : "opacity-100"}`}>
-              <p className="text-xl font-serif leading-relaxed text-right text-slate-900/90 dark:text-slate-50/90" dir="rtl">
+              <p className="arabic-text text-xl leading-relaxed text-right text-slate-900/90 dark:text-slate-50/90" dir="rtl">
                 {displayedAyat?.arabic}
               </p>
               {displayedAyat?.meaning && (
@@ -313,7 +360,7 @@ const RamadanPlanner = () => {
                       {name.pronunciation}
                     </p>
                   </div>
-                  <p className="text-2xl font-serif text-gold-soft dark:text-gold-glow drop-shadow-gold" dir="rtl">
+                  <p className="arabic-text text-2xl text-gold-soft dark:text-gold-glow" dir="rtl">
                     {name.arabic}
                   </p>
                 </div>
@@ -351,7 +398,7 @@ const RamadanPlanner = () => {
             {(content?.dua?.arabic || content?.dua?.meaning) && (
               <div className="space-y-3">
                 {content?.dua?.arabic && (
-                  <p className="text-lg font-serif text-right text-slate-900 dark:text-slate-50" dir="rtl">
+                  <p className="arabic-text text-lg text-right text-slate-900 dark:text-slate-50" dir="rtl">
                     {content?.dua?.arabic}
                   </p>
                 )}
@@ -575,7 +622,7 @@ const MinimalCheckbox = ({ active, onClick, importance = "fardh" }) => (
     className={`w-6 h-6 rounded-xl border-2 transition-all duration-300 flex items-center justify-center ${
       active
         ? importance === "fardh"
-          ? "bg-gold-rich border-gold-rich text-white shadow-[0_0_15px_rgba(163,124,53,0.4)] scale-110"
+          ? "bg-gold-rich border-gold-rich text-white shadow-md scale-110"
           : "bg-gold-soft/10 border-gold-soft/30 text-gold-rich"
         : "border-gold-soft/10 bg-white/5 dark:bg-slate-800/20 hover:border-gold-soft/30"
     }`}

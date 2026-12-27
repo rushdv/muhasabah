@@ -7,7 +7,7 @@ import IslamicLogo from '../components/IslamicLogo';
 import { useLanguage } from '../context/LanguageContext';
 import useWindowSize from '../hooks/useWindowSize';
 
-const RamadanWrapped = () => {
+const RamadanWrapped = ({ embedded = false }) => {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
@@ -47,8 +47,9 @@ const RamadanWrapped = () => {
     );
 
     return (
-        <div className="min-h-screen bg-transparent font-sans pb-24 text-slate-950 dark:text-slate-50 transition-colors duration-1000">
+        <div className={embedded ? "font-sans pb-10 text-slate-950 dark:text-slate-50" : "min-h-screen bg-transparent font-sans pb-24 text-slate-950 dark:text-slate-50 transition-colors duration-1000"}>
             {/* Header */}
+            {!embedded && (
             <header className="sticky top-0 z-50 bg-white/20 dark:bg-obsidian-950/20 backdrop-blur-[40px] border-b border-gold-soft/10 px-3 md:px-8 py-3 md:py-5">
                 <div className="max-w-5xl mx-auto flex justify-between items-center gap-2">
                     <button onClick={() => navigate('/dashboard')} className="group flex items-center gap-3 text-slate-900 dark:text-slate-50 font-bold">
@@ -74,8 +75,9 @@ const RamadanWrapped = () => {
                     </div>
                 </div>
             </header>
+            )}
 
-            <main className="max-w-5xl mx-auto px-4 md:px-6 mt-10 md:mt-16 space-y-12 md:space-y-16">
+            <main className={embedded ? "mt-6 space-y-10" : "max-w-5xl mx-auto px-4 md:px-6 mt-10 md:mt-16 space-y-12 md:space-y-16"}>
                 {/* Hero Section */}
                 <section className="text-center relative">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] dark:opacity-[0.05] -z-10">
