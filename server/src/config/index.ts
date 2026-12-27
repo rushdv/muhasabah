@@ -26,6 +26,10 @@ export const config = {
   cors: {
     origins: process.env.CORS_ORIGINS
       ? process.env.CORS_ORIGINS.split(",").map((o) => o.trim())
-      : ["https://muhasabah.vercel.app", "http://localhost:5173"],
+      : [
+          "https://muhasabah.vercel.app",
+          "https://appassets.androidplatform.net",
+          "http://localhost:5173",
+        ],
   },
 };
