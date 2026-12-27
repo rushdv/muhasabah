@@ -1,0 +1,105 @@
+/* Dedicated appearance stylesheet — loaded after index.css so theme/font/size/privacy overrides always win */
+
+:root {
+  --app-body-font: 'Inter', 'Hind Siliguri', sans-serif;
+  --app-heading-font: 'Inter', 'Hind Siliguri', sans-serif;
+  --app-arabic-font: 'Amiri', serif;
+  --app-body-weight: 400;
+  --app-heading-weight: 600;
+}
+
+body {
+  background-color: var(--app-body-bg, #fdfaf3) !important;
+  color: var(--app-body-fg, #0f172a) !important;
+  font-family: var(--app-body-font) !important;
+  font-weight: var(--app-body-weight, 400);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--app-heading-font) !important;
+  font-weight: var(--app-heading-weight, 600);
+}
+
+.mesh-gradient {
+  background: var(--app-bg-gradient, radial-gradient(circle at 50% 25%, #fdfaf3, #f5efe0)) !important;
+}
+
+.celestial-card {
+  background-color: var(--app-card-bg, rgba(255, 255, 255, 0.82)) !important;
+  border-color: var(--app-card-border, rgba(197, 160, 89, 0.2)) !important;
+  transition-duration: 200ms !important;
+}
+
+.celestial-card:hover {
+  box-shadow: var(--shadow-celestial, 0 6px 24px 0 rgba(15, 23, 42, 0.06)) !important;
+}
+
+.border-beam::after,
+.dark .border-beam::after {
+  background: linear-gradient(
+    60deg,
+    transparent 22%,
+    var(--app-beam-color, var(--color-gold-soft)) 50%,
+    transparent 78%
+  ) border-box !important;
+}
+
+.divine-gold-card,
+.dark .divine-gold-card {
+  background-color: var(--app-hero-bg, #0f172a) !important;
+  color: var(--app-hero-fg, #fdfaf3) !important;
+  border-color: var(--app-hero-border, rgba(197, 160, 89, 0.3)) !important;
+  box-shadow: var(--app-hero-shadow, 0 12px 36px rgba(2, 6, 23, 0.2)) !important;
+}
+
+.app-sidebar {
+  background-color: var(--app-sidebar-bg, rgba(255, 255, 255, 0.78)) !important;
+  border-right: 1px solid var(--app-card-border, rgba(197, 160, 89, 0.2)) !important;
+}
+
+.app-mobile-nav {
+  background-color: var(--app-nav-bg, rgba(255, 255, 255, 0.92)) !important;
+  border: 1px solid var(--app-card-border, rgba(197, 160, 89, 0.2)) !important;
+}
+
+.arabic-text {
+  font-family: var(--app-arabic-font) !important;
+}
+
+/* Bold Text accessibility mode */
+html[data-bold-text="true"] body,
+html[data-bold-text="true"] p,
+html[data-bold-text="true"] span,
+html[data-bold-text="true"] button,
+html[data-bold-text="true"] label,
+html[data-bold-text="true"] input,
+html[data-bold-text="true"] select,
+html[data-bold-text="true"] a {
+  font-weight: 600 !important;
+}
+
+html[data-bold-text="true"] h1,
+html[data-bold-text="true"] h2,
+html[data-bold-text="true"] h3,
+html[data-bold-text="true"] h4 {
+  font-weight: 700 !important;
+}
+
+/* Privacy Blur mode — uses filter: none (never blur(0)) so LightningCSS preserves it cleanly */
+html[data-privacy-blur="true"] .privacy-sensitive {
+  filter: blur(5px);
+  transition: filter 0.2s ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+html[data-privacy-blur="true"] .privacy-sensitive:hover,
+html[data-privacy-blur="true"] .privacy-sensitive:focus-within {
+  filter: none;
+  user-select: auto;
+}

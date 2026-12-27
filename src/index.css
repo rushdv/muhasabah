@@ -2,10 +2,8 @@
 
 @theme {
   --color-obsidian-950: #020617;
-  /* Deepest Midnight */
   --color-obsidian-900: #0f172a;
   --color-indigo-spiritual: #1e1b4b;
-  /* Sacred Night Blue */
 
   --color-gold-soft: #c5a059;
   --color-gold-rich: #a37c35;
@@ -13,21 +11,169 @@
   --color-champagne-cool: #d4b483;
 
   --color-marfil: #fdfaf3;
-  --shadow-celestial: 0 8px 32px 0 rgba(15, 23, 42, 0.08);
-  /* Indigo-tinted shadow */
-  --shadow-celestial-hover: 0 16px 64px 0 rgba(197, 160, 89, 0.15);
+  --shadow-celestial: 0 6px 24px 0 rgba(15, 23, 42, 0.06);
+  --shadow-celestial-hover: 0 12px 40px 0 rgba(197, 160, 89, 0.12);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* =========================
+   Appearance CSS Variables
+   ========================= */
+:root {
+  --app-body-font: 'Inter', 'Hind Siliguri', sans-serif;
+  --app-heading-font: 'Inter', 'Hind Siliguri', sans-serif;
+  --app-arabic-font: 'Amiri', serif;
+
+  --app-bg-gradient: radial-gradient(circle at 50% 30%, #fdfaf3, #f6f0e3);
+  --app-body-bg: #fdfaf3;
+  --app-body-fg: #0f172a;
+  --app-card-bg: rgba(255, 255, 255, 0.78);
+  --app-card-border: rgba(197, 160, 89, 0.16);
+  --app-hero-bg: #0f172a;
+  --app-hero-fg: #fdfaf3;
+  --app-hero-border: rgba(197, 160, 89, 0.28);
+  --app-sidebar-bg: rgba(255, 255, 255, 0.72);
+  --app-nav-bg: rgba(255, 255, 255, 0.88);
+  --app-heading-weight: 600;
+  --app-body-weight: 400;
+}
+
+/* Themes */
+[data-theme="sepia"] {
+  --app-bg-gradient: radial-gradient(circle at 40% 20%, #f6efe1, #eadec8);
+  --app-body-bg: #f4ecdc;
+  --app-body-fg: #2d2418;
+  --app-card-bg: rgba(252, 247, 237, 0.82);
+  --app-card-border: rgba(156, 114, 56, 0.22);
+  --app-hero-bg: #2d2418;
+  --app-hero-fg: #fbf4e6;
+  --app-hero-border: rgba(197, 160, 89, 0.35);
+  --app-sidebar-bg: rgba(246, 239, 225, 0.82);
+  --app-nav-bg: rgba(248, 242, 230, 0.92);
+}
+
+[data-theme="dark"] {
+  --app-bg-gradient: radial-gradient(circle at 12% 10%, #0f172a 0%, #020617 45%, #010409 100%);
+  --app-body-bg: #020617;
+  --app-body-fg: #f1f5f9;
+  --app-card-bg: rgba(15, 23, 42, 0.56);
+  --app-card-border: rgba(255, 255, 255, 0.09);
+  --app-hero-bg: rgba(15, 23, 42, 0.72);
+  --app-hero-fg: #fdfaf3;
+  --app-hero-border: rgba(212, 180, 131, 0.28);
+  --app-sidebar-bg: rgba(2, 6, 23, 0.74);
+  --app-nav-bg: rgba(15, 23, 42, 0.9);
+}
+
+[data-theme="emerald"] {
+  --app-bg-gradient: radial-gradient(circle at 15% 12%, #0c2e25 0%, #041511 55%, #020b09 100%);
+  --app-body-bg: #041511;
+  --app-body-fg: #ecfdf5;
+  --app-card-bg: rgba(10, 40, 32, 0.62);
+  --app-card-border: rgba(212, 180, 131, 0.14);
+  --app-hero-bg: rgba(8, 34, 27, 0.85);
+  --app-hero-fg: #fdfaf3;
+  --app-hero-border: rgba(212, 180, 131, 0.3);
+  --app-sidebar-bg: rgba(4, 21, 17, 0.8);
+  --app-nav-bg: rgba(8, 34, 27, 0.92);
+}
+
+[data-theme="slate"] {
+  --app-bg-gradient: radial-gradient(circle at 15% 10%, #1c222d 0%, #0e1116 55%, #090b0f 100%);
+  --app-body-bg: #0e1116;
+  --app-body-fg: #e2e8f0;
+  --app-card-bg: rgba(26, 32, 44, 0.66);
+  --app-card-border: rgba(203, 213, 225, 0.1);
+  --app-hero-bg: rgba(23, 28, 38, 0.9);
+  --app-hero-fg: #f8fafc;
+  --app-hero-border: rgba(203, 213, 225, 0.18);
+  --app-sidebar-bg: rgba(14, 17, 22, 0.82);
+  --app-nav-bg: rgba(22, 27, 36, 0.92);
+}
+
+/* Fonts */
+[data-font="sans"] {
+  --app-body-font: 'Inter', 'Hind Siliguri', sans-serif;
+  --app-heading-font: 'Inter', 'Hind Siliguri', sans-serif;
+}
+
+[data-font="serif"] {
+  --app-body-font: 'Noto Serif Bengali', 'Inter', serif;
+  --app-heading-font: 'Playfair Display', 'Noto Serif Bengali', serif;
+}
+
+[data-font="modern"] {
+  --app-body-font: 'Plus Jakarta Sans', 'Tiro Bangla', sans-serif;
+  --app-heading-font: 'Plus Jakarta Sans', 'Tiro Bangla', sans-serif;
+}
+
+[data-font="system"] {
+  --app-body-font: system-ui, -apple-system, 'Noto Sans Bengali', sans-serif;
+  --app-heading-font: system-ui, -apple-system, 'Noto Sans Bengali', sans-serif;
+}
+
+/* Arabic Fonts */
+[data-arabic-font="amiri"] {
+  --app-arabic-font: 'Amiri', serif;
+}
+
+[data-arabic-font="scheherazade"] {
+  --app-arabic-font: 'Scheherazade New', serif;
+}
+
+[data-arabic-font="naskh"] {
+  --app-arabic-font: 'Noto Naskh Arabic', serif;
+}
+
+/* Text Sizes */
+html[data-text-size="sm"] {
+  font-size: 14.5px;
+}
+
+html[data-text-size="md"] {
+  font-size: 16px;
+}
+
+html[data-text-size="lg"] {
+  font-size: 17.5px;
+}
+
+/* Optional Bold Text Accessibility Mode */
+[data-bold-text="true"] {
+  --app-body-weight: 500;
+  --app-heading-weight: 700;
+}
+
+[data-bold-text="true"] .font-normal,
+[data-bold-text="true"] .font-medium {
+  font-weight: 600;
+}
+
+[data-bold-text="true"] .font-semibold {
+  font-weight: 700;
+}
+
+/* Privacy Blur Mode for sensitive journal/reflection text */
+[data-privacy-blur="true"] .privacy-sensitive {
+  filter: blur(5px);
+  transition: filter 0.2s ease;
+  user-select: none;
+}
+
+[data-privacy-blur="true"] .privacy-sensitive:hover,
+[data-privacy-blur="true"] .privacy-sensitive:focus-within {
+  filter: blur(0);
+  user-select: auto;
+}
+
 @layer base {
   body {
-    @apply antialiased text-slate-900 bg-marfil transition-colors duration-1000;
-    font-family: 'Inter', sans-serif;
-  }
-
-  .dark body {
-    @apply text-slate-50 bg-obsidian-950;
+    @apply antialiased transition-colors duration-500;
+    background-color: var(--app-body-bg);
+    color: var(--app-body-fg);
+    font-family: var(--app-body-font);
+    font-weight: var(--app-body-weight);
   }
 
   h1,
@@ -36,45 +182,44 @@
   h4,
   h5,
   h6 {
-    font-family: 'Playfair Display', serif;
-    @apply tracking-tight font-black;
-  }
-
-  .dark h1,
-  .dark h2,
-  .dark h3 {
-    @apply tracking-[0.02em];
-    text-shadow: 0 1px 2px rgba(30, 27, 75, 0.4);
+    font-family: var(--app-heading-font);
+    font-weight: var(--app-heading-weight);
+    letter-spacing: -0.015em;
   }
 }
 
 @layer components {
-
-  /* Masterclass Glassmorphism - Indigo Tinted for Dark */
   .celestial-card {
-    @apply bg-white/70 dark:bg-obsidian-900/40 backdrop-blur-[40px] dark:backdrop-blur-[60px] border border-white/40 dark:border-white/10 shadow-celestial rounded-[2.5rem] transition-all duration-1000 hover:shadow-celestial-hover relative overflow-hidden;
+    background-color: var(--app-card-bg);
+    border: 1px solid var(--app-card-border);
+    box-shadow: var(--shadow-celestial);
+    @apply backdrop-blur-2xl rounded-[1.75rem] transition-all duration-300 relative overflow-hidden;
   }
 
-  /* Shimmer Border Light Effect */
+  .app-sidebar {
+    background-color: var(--app-sidebar-bg);
+    border-right: 1px solid var(--app-card-border);
+  }
+
+  .app-mobile-nav {
+    background-color: var(--app-nav-bg);
+    border: 1px solid var(--app-card-border);
+  }
+
   .border-beam::after {
     content: "";
-    @apply absolute inset-0 rounded-[inherit] border-2 border-transparent pointer-events-none;
-    background: linear-gradient(60deg, transparent 20%, var(--color-gold-soft) 50%, transparent 80%) border-box;
+    @apply absolute inset-0 rounded-[inherit] border border-transparent pointer-events-none;
+    background: linear-gradient(60deg, transparent 25%, var(--color-gold-soft) 50%, transparent 75%) border-box;
     mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     background-size: 300% 300%;
-    animation: shimmer-beam 8s linear infinite;
-  }
-
-  .dark .border-beam::after {
-    background: linear-gradient(60deg, transparent 20%, var(--color-champagne-cool) 50%, transparent 80%) border-box;
+    opacity: 0.45;
   }
 
   .celestial-button {
-    @apply bg-slate-950 dark:bg-champagne-cool text-marfil dark:text-slate-950 px-10 py-5 rounded-2xl font-black transition-all duration-700 shadow-xl hover:scale-[1.02] active:scale-95 border border-gold-soft/30 hover:shadow-indigo-900/20 dark:hover:shadow-champagne-cool/40 uppercase tracking-[0.2em] text-[11px];
+    @apply bg-slate-950 dark:bg-champagne-cool text-marfil dark:text-slate-950 px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-md hover:opacity-95 active:scale-[0.98] border border-gold-soft/25 text-xs tracking-wide;
   }
 
-  /* Dynamic Mesh Background - Sacred Night Palette */
   .mesh-gradient {
     position: fixed;
     top: 0;
@@ -82,27 +227,24 @@
     width: 100%;
     height: 100%;
     z-index: -1;
-    background: radial-gradient(circle at 50% 50%, #fdfaf3, #f7f2e5);
-    background-size: 200% 200%;
-    animation: mesh-move 20s ease infinite;
-  }
-
-  .dark .mesh-gradient {
-    background: radial-gradient(circle at 10% 10%, #0f172a 0%, #020617 40%, #010409 100%);
-    opacity: 1 !important;
+    background: var(--app-bg-gradient);
+    transition: background 0.5s ease;
   }
 
   .celestial-pattern {
     mask-image: radial-gradient(circle, black, transparent 80%);
   }
 
+  .arabic-text {
+    font-family: var(--app-arabic-font) !important;
+  }
+
   .islamic-input-modern {
-    @apply bg-white/5 dark:bg-obsidian-950/20 backdrop-blur-md border border-gold-soft/10 rounded-2xl px-12 py-4 text-slate-900 dark:text-marfil placeholder:text-slate-900/40 dark:placeholder:text-marfil/30 outline-none transition-all duration-300;
+    @apply bg-white/50 dark:bg-obsidian-950/30 backdrop-blur-md border border-gold-soft/20 rounded-xl px-11 py-3 text-slate-900 dark:text-marfil placeholder:text-slate-400 outline-none transition-all duration-200;
   }
 
   .islamic-input-modern:focus {
-    @apply border-gold-soft/40 ring-4 ring-gold-soft/5;
-    box-shadow: inset 0 0 15px rgba(197, 160, 89, 0.05);
+    @apply border-gold-soft/50 ring-2 ring-gold-soft/15;
   }
 }
 
@@ -116,29 +258,64 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-900/10 dark:bg-champagne-cool/20 rounded-full;
+  @apply bg-slate-900/15 dark:bg-champagne-cool/20 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gold-soft/40 dark:bg-champagne-cool/40;
+  @apply bg-gold-soft/40;
 }
 
-/* --- DIVINE ATTRIBUTES HERO STYLES (SACRED NIGHT) --- */
+/* Hero Card */
 .divine-card-container {
-  @apply relative overflow-hidden rounded-[2.5rem] transition-all duration-1000;
+  @apply relative overflow-hidden rounded-[2rem] transition-all duration-500;
 }
 
 .divine-gold-card {
-  @apply bg-slate-950 text-marfil border border-gold-soft/30 shadow-2xl;
-}
-
-.dark .divine-gold-card {
-  @apply bg-obsidian-900/40 backdrop-blur-[60px] border border-champagne-cool/30;
-  box-shadow: 0 0 60px rgba(163, 124, 53, 0.2), inset 0 0 40px rgba(211, 180, 131, 0.05) !important;
+  background-color: var(--app-hero-bg);
+  color: var(--app-hero-fg);
+  border: 1px solid var(--app-hero-border);
+  box-shadow: 0 12px 36px rgba(2, 6, 23, 0.18);
+  @apply backdrop-blur-2xl;
 }
 
 .geometric-pattern {
-  @apply absolute inset-0 opacity-[0.03] dark:opacity-[0.08] pointer-events-none;
+  @apply absolute inset-0 opacity-[0.03] dark:opacity-[0.06] pointer-events-none;
   background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0l12 28 28 12-28 12-12 28-12-28-28-12 28-12z' fill='%23d4b483' fill-opacity='1'/%3E%3C/svg%3E");
   background-size: 100px 100px;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media print {
+  aside,
+  nav,
+  .no-print,
+  .mesh-gradient {
+    display: none !important;
+  }
+
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .celestial-card {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    break-inside: avoid;
+  }
+
+  .border-beam::after {
+    display: none !important;
+  }
 }
