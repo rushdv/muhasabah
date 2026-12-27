@@ -9,6 +9,7 @@ const KEYS = {
   qada: "muhasabah_guest_qada_v2",
   prefs: "muhasabah_guest_prefs_v2",
   azkarCounts: "muhasabah_azkar_counts_v2",
+  ramadan: "muhasabah_guest_ramadan_v2",
 };
 
 const DEFAULT_DEEDS = [
@@ -219,6 +220,77 @@ export const guestStore = {
     counts[id] = Math.max(0, count);
     writeJson(KEYS.azkarCounts, { date: today, counts });
     return counts;
+  },
+
+  getRamadanReports() {
+    const stored = readJson(KEYS.ramadan, []);
+    return Array.isArray(stored) ? stored : [];
+  },
+
+  upsertRamadanReport(payload) {
+    const dayNum = Number(payload?.day_number) || 1;
+    const reports = this.getRamadanReports();
+    const entry = {
+      ...payload,
+      day_number: dayNum,
+      updated_at: new Date().toISOString(),
+    };
+    const idx = reports.findIndex((r) => Number(r.day_number) === dayNum);
+    if (idx >= 0) reports[idx] = { ...reports[idx], ...entry };
+    else reports.push(entry);
+    reports.sort((a, b) => Number(a.day_number) - Number(b.day_number));
+    writeJson(KEYS.ramadan, reports);
+    return entry;
+  },
+
+  computeRamadanAnalytics() {
+    const reports = this.getRamadanReports();
+    const totalDays = reports.length;
+    if (totalDays === 0) {
+      return {
+        total_journey_days: 0,
+        total_fasted_days: 0,
+        prayer_completion_rate: 0,
+        names_learned_count: 0,
+        total_good_deeds: 0,
+        quran_summary: "",
+      };
+    }
+
+    const totalFasted = reports.filter((r) => r.is_fasting).length;
+    const prayerFields = ["salah_fajr", "salah_dhuhr", "salah_asr", "salah_maghrib", "salah_isha"];
+    const totalPrayersDone = reports.reduce(
+      (sum, r) => sum + prayerFields.filter((f) => r[f]).length,
+      0
+    );
+    const prayerRate = Math.round((totalPrayersDone / (totalDays * 5)) * 100);
+    const namesLearned = reports.filter((r) => r.allahur_naam_shikkha).length * 3;
+    const deedFields = [
+      "taraweeh", "tahajjud", "duha", "tahiyatul_masjid", "tahiyatul_wudu",
+      "sokal_er_zikr", "shondha_er_zikr", "had_sadaqah", "daily_task",
+      "jamaat_salat", "istighfar_70", "quran_translation", "diner_ayat_shikkha",
+      "diner_hadith_shikkha", "miswak", "calling_relative", "learning_new",
+    ];
+    const totalGoodDeeds = reports.reduce(
+      (sum, r) => sum + deedFields.filter((f) => r[f]).length,
+      0
+    );
+    const latestQuran = [...reports]
+      .reverse()
+      .find((r) => r.quran_progress || r.quran_para || r.quran_page);
+    const quranSummary = latestQuran
+      ? latestQuran.quran_progress ||
+        `Para ${latestQuran.quran_para || "-"}, Page ${latestQuran.quran_page || "-"}`
+      : "";
+
+    return {
+      total_journey_days: totalDays,
+      total_fasted_days: totalFasted,
+      prayer_completion_rate: prayerRate,
+      names_learned_count: namesLearned,
+      total_good_deeds: totalGoodDeeds,
+      quran_summary: quranSummary,
+    };
   },
 
   exportAll() {

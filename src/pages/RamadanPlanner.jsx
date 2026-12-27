@@ -142,10 +142,6 @@ const RamadanPlanner = ({ embedded = false }) => {
   };
 
   const handleSave = async () => {
-    if (!session) {
-      setAuthModal(true);
-      return;
-    }
     setSaving(true);
     try {
       const payload = { ...report, day_number: day };
@@ -154,7 +150,12 @@ const RamadanPlanner = ({ embedded = false }) => {
       payload.quran_ayat = payload.quran_ayat ? parseInt(payload.quran_ayat) : null;
       await upsertRamadanReport(payload);
       await fetchInitialData();
-      toast.success(`Day ${day.toString().padStart(2, "0")} saved ✓`, { duration: 2500 });
+      toast.success(
+        session
+          ? `Day ${day.toString().padStart(2, "0")} saved ✓`
+          : `Day ${day.toString().padStart(2, "0")} saved locally ✓`,
+        { duration: 2500 }
+      );
     } catch (err) {
       console.error(err);
       toast.error("Failed to save. Please try again.");
