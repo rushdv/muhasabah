@@ -15,7 +15,7 @@
     "adhan": "^4.4.6",
     "axios": "^1.7.2",
     "better-auth": "^1.6.9",
-    "lucide-react": "^0.395.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.1",
