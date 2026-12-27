@@ -115,6 +115,11 @@ export const translations = {
             googleAuthFailed: "Google authentication failed. Please try again.",
         },
         nav: {
+            home: "Home",
+            muhasaba: "Muhasaba",
+            quran: "Quran",
+            hadith: "Hadith",
+            azkar: "Azkar & Dua",
             today: "Today",
             deen: "Deen",
             ramadan: "Ramadan",
@@ -284,6 +289,11 @@ export const translations = {
             googleAuthFailed: "গুগল অথেনটিকেশন ব্যর্থ হয়েছে। পুনরায় চেষ্টা করুন।",
         },
         nav: {
+            home: "হোম",
+            muhasaba: "মুহাসাবাহ",
+            quran: "কুরআন",
+            hadith: "হাদিস",
+            azkar: "আজকার ও দোয়া",
             today: "আজ",
             deen: "দ্বীন",
             ramadan: "রমজান",

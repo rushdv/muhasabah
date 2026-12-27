@@ -2,8 +2,11 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import { Toaster } from "sonner";
 import { LanguageProvider } from "./context/LanguageContext";
 import AppShell from "./layouts/AppShell";
+import HomePage from "./features/home/HomePage";
 import TodayPage from "./features/today/TodayPage";
-import DeenLibraryPage from "./features/deen/DeenLibraryPage";
+import QuranPage from "./features/quran/QuranPage";
+import HadithPage from "./features/hadith/HadithPage";
+import AzkarPage from "./features/azkar/AzkarPage";
 import RamadanHubPage from "./features/ramadan/RamadanHubPage";
 import InsightsPage from "./features/insights/InsightsPage";
 import SettingsPage from "./features/settings/SettingsPage";
@@ -29,24 +32,26 @@ function App() {
           }}
         />
         <Routes>
-          {/* Standalone Auth Route */}
           <Route path="/login" element={<Login />} />
 
-          {/* Main 5-Tab App Shell */}
           <Route element={<AppShell />}>
-            <Route path="/today" element={<TodayPage />} />
-            <Route path="/deen" element={<DeenLibraryPage />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/muhasaba" element={<TodayPage />} />
+            <Route path="/quran" element={<QuranPage />} />
+            <Route path="/hadith" element={<HadithPage />} />
+            <Route path="/azkar" element={<AzkarPage />} />
             <Route path="/ramadan" element={<RamadanHubPage />} />
             <Route path="/insights" element={<InsightsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
 
           {/* Root & Legacy Redirects */}
-          <Route path="/" element={<Navigate to="/today" replace />} />
-          <Route path="/dashboard" element={<Navigate to="/today" replace />} />
-          <Route path="/muhasaba" element={<Navigate to="/today" replace />} />
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/dashboard" element={<Navigate to="/home" replace />} />
+          <Route path="/today" element={<Navigate to="/muhasaba" replace />} />
+          <Route path="/deen" element={<Navigate to="/quran" replace />} />
           <Route path="/ramadan/wrapped" element={<Navigate to="/ramadan?tab=wrapped" replace />} />
-          <Route path="*" element={<Navigate to="/today" replace />} />
+          <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </Router>
     </LanguageProvider>
